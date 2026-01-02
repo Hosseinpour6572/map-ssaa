@@ -1,0 +1,39 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgis/postgis:15-3.3
+    container_name: postgis
+    environment:
+      POSTGRES_DB: osm
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 1
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  hp:
+    image: hp
+    restart: always
+    depends_on:
+      - db
+    environment:
+      PG_HOST: db          # 🔥 خیلی مهم
+      PG_DB: osm
+      PG_USER: postgres
+      PG_PASS: 1
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./backend:/app
+
+  frontend:
+    build: .
+    restart: always
+    ports:
+      - "8080:80"
+    depends_on:
+      - hp
+volumes:
+  pgdata:

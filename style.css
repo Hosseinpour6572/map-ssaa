@@ -1,0 +1,372 @@
+html, body, #map {
+  height: 100%;
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+
+
+.header {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0,0,0,.25);
+  z-index: 3000;
+}
+
+.io-panel {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  display: flex;
+  gap: 8px;
+  z-index: 1000;
+}
+
+.io-btn {
+  background: white;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 16px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,.25);
+  font-weight: 500;
+}
+
+.io-btn:hover {
+  background: #0061a8;
+  color: white;
+}
+
+/* یکسان‌سازی کامل اندازه Import / Export با Leaflet Draw */
+.leaflet-bar a.io-btn {
+  width: 26px;
+  height: 26px;
+  line-height: 26px;
+
+  padding: 0;
+  margin: 0;
+
+  font-size: 16px;
+  text-align: center;
+
+  box-sizing: border-box;
+}
+
+/* جلوگیری از بزرگ شدن به خاطر input */
+.leaflet-bar a.io-btn input[type="file"] {
+  display: none !important;
+}
+/* Search Panel */
+.search-panel {
+  position: absolute;
+  top: 80px;
+  right: 60px;
+  width: 260px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.25);
+  padding: 12px;
+  display: none;
+  z-index: 3000;
+}
+
+.search-panel.active {
+  display: block;
+}
+
+.search-panel h4 {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+.search-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.search-tabs button {
+  flex: 1;
+  border: none;
+  padding: 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #eee;
+}
+
+.search-tabs button.active {
+  background: #0061a8;
+  color: white;
+}
+
+.search-panel input {
+  width: 100%;
+  margin-bottom: 6px;
+  padding: 6px;
+  box-sizing: border-box;
+}
+
+.search-panel button.go-btn {
+  width: 100%;
+  padding: 8px;
+  border: none;
+  border-radius: 8px;
+  background: #0061a8;
+  color: white;
+  cursor: pointer;
+}
+
+.search-panel {
+  position: absolute;
+  top: 80px;
+  right: 60px;
+  width: 260px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.25);
+  padding: 12px;
+  display: none;
+  z-index: 1100;
+}
+.search-panel.active { display: block; }
+
+.search-panel h4 { margin: 0 0 8px; font-size: 14px; }
+
+.search-tabs { display: flex; gap: 6px; margin-bottom: 8px; }
+.search-tabs button {
+  flex: 1; border: none; padding: 6px; border-radius: 6px;
+  cursor: pointer; background: #eee;
+}
+.search-tabs button.active { background: #0061a8; color: #fff; }
+
+.search-panel input {
+  width: 100%;
+  margin-bottom: 6px;
+  padding: 6px;
+  box-sizing: border-box;
+}
+
+.search-panel button.go-btn {
+  width: 100%;
+  padding: 8px;
+  border: none;
+  border-radius: 8px;
+  background: #0061a8;
+  color: white;
+  cursor: pointer;
+}
+.coord-bar {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-family: Consolas, monospace;
+  box-shadow: 0 4px 10px rgba(0,0,0,.25);
+  z-index: 2000;
+  line-height: 1.6;
+}
+.search-results {
+  max-height: 160px;
+  overflow-y: auto;
+  margin-top: 6px;
+  border-top: 1px solid #ddd;
+}
+
+.search-item {
+  padding: 6px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.search-item:hover {
+  background: #0061a8;
+  color: white;
+}
+/* ===== Mini Layer Control ===== */
+
+/* دکمه اصلی */
+.leaflet-control-layers {
+  border-radius: 6px !important;
+  box-shadow: 0 4px 10px rgba(0,0,0,.25);
+}
+
+/* آیکن لایه (دکمه بسته) */
+.leaflet-control-layers-toggle {
+  width: 26px !important;
+  height: 26px !important;
+  background-size: 18px 18px !important;
+}
+
+/* پنل بازشده */
+.leaflet-control-layers-expanded {
+  padding: 6px !important;
+  font-size: 12px;
+}
+
+/* آیتم‌های لیست */
+.leaflet-control-layers label {
+  margin: 0 !important;
+  line-height: 1.4;
+}
+
+/* فاصله رادیو باتن‌ها */
+.leaflet-control-layers input {
+  margin-right: 4px;
+}
+
+/* ===== Import Dialog ===== */
+.import-dialog {
+  position: absolute;
+  top: 80px;
+  right: 60px;
+  width: 260px;
+  width: 260px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.25);
+  padding: 12px;
+  z-index: 2000;
+  font-size: 13px;
+}
+
+.import-dialog h4 {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+.import-section {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.import-dialog input[type="file"],
+.import-dialog input[type="text"],
+.import-dialog input[type="number"] {
+  width: 100%;
+  padding: 6px;
+  margin-bottom: 6px;
+  box-sizing: border-box;
+}
+
+.import-actions {
+  display: flex;
+  gap: 6px;
+  justify-content: space-between;
+}
+
+.import-dialog .io-btn {
+  flex: 1;
+}
+
+.import-dialog .io-btn.cancel {
+  background: #eee;
+}
+/* ===== Export Dialog ===== */
+.export-dialog {
+  position: absolute;
+  top: 80px;
+  right: 60px;
+  width: 260px;
+  width: 260px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.25);
+  padding: 12px;
+  z-index: 2000;
+  font-size: 13px;
+}
+
+.export-dialog h4 {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+.export-dialog select {
+  width: 100%;
+  padding: 6px;
+  margin: 6px 0 10px;
+}
+
+.export-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.export-dialog .io-btn {
+  flex: 1;
+}
+
+.export-dialog .io-btn.cancel {
+  background: #eee;
+}
+
+/* همیشه کنترل‌های leaflet رو بیار بالا */
+.leaflet-control-container {
+  position: relative;
+  z-index: 5000 !important;
+}
+
+/* خود toolbar و popup ها هم بالا باشن */
+.leaflet-top,
+.leaflet-right,
+.leaflet-left,
+.leaflet-bottom {
+  z-index: 5000 !important;
+}
+
+.leaflet-popup {
+  z-index: 6000 !important;
+}
+
+/* === FIX LEAFLET CONTROLS DISAPPEARING === */
+
+.leaflet-control-container {
+  position: relative;
+  z-index: 10000 !important;
+}
+
+.leaflet-top,
+.leaflet-right,
+.leaflet-left,
+.leaflet-bottom {
+  z-index: 10000 !important;
+}
+
+.leaflet-control {
+  z-index: 10000 !important;
+}
+
+.leaflet-popup {
+  z-index: 11000 !important;
+}
+
+/* ===== Brand Footer ===== */
+.brand-bar {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;              /* اگر راست می‌خوای: right: 10px */
+  background: rgba(255, 255, 255, 0.85);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  color: #444;
+  box-shadow: 0 2px 6px rgba(0,0,0,.2);
+  z-index: 2000;
+  user-select: none;
+}
+
+.brand-bar b {
+  font-weight: 600;
+  color: #0061a8;
+}
